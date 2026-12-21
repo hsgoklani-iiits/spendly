@@ -17,7 +17,7 @@ def test_get_login_renders_form(client):
 def test_demo_login_redirects_and_sets_session(client):
     resp = login(client)
     assert resp.status_code == 302
-    assert resp.headers["Location"].endswith("/")
+    assert resp.headers["Location"].endswith("/profile")
     with client.session_transaction() as sess:
         assert sess["user_id"]
         assert sess["user_name"] == "Demo User"
@@ -108,7 +108,7 @@ def test_signed_in_visitor_is_redirected_from_auth_pages(client, path):
     login(client)
     resp = client.get(path)
     assert resp.status_code == 302
-    assert resp.headers["Location"].endswith("/")
+    assert resp.headers["Location"].endswith("/profile")
 
 
 def test_logout_link_uses_url_for(client):

@@ -1,0 +1,247 @@
+/* Profile page styles — loaded only by profile.html */
+
+.profile {
+    --cat-food: var(--accent);
+    --cat-food-bg: var(--accent-light);
+    --cat-travel: var(--accent-2);
+    --cat-travel-bg: var(--accent-2-light);
+    --cat-bills: var(--ink-soft);
+    --cat-bills-bg: var(--paper-warm);
+    --cat-shopping: var(--danger);
+    --cat-shopping-bg: var(--danger-light);
+    --cat-health: var(--ink-muted);
+    --cat-health-bg: var(--border-soft);
+
+    padding: 3rem 2rem 4rem;
+}
+
+.profile-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* User card */
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+}
+
+.profile-avatar {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+}
+
+.profile-name {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.profile-email {
+    color: var(--ink-soft);
+    margin-top: 0.15rem;
+}
+
+.profile-since {
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+}
+
+/* Sections */
+.profile-heading {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 1rem;
+}
+
+/* Transactions table */
+.profile-table-wrap {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+}
+
+.profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.profile-table th {
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 0.9rem 1.25rem;
+    background: var(--paper-warm);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.profile-table td {
+    padding: 0.9rem 1.25rem;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border-soft);
+    white-space: nowrap;
+}
+
+.profile-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.profile-table tbody tr:hover {
+    background: var(--paper);
+}
+
+.profile-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Category badges */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.badge-food { background: var(--cat-food-bg); }
+.badge-travel { background: var(--cat-travel-bg); }
+.badge-bills { background: var(--cat-bills-bg); }
+.badge-shopping { background: var(--cat-shopping-bg); }
+.badge-health { background: var(--cat-health-bg); }
+
+/* Category breakdown */
+.profile-cats {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+}
+
+.profile-cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.92rem;
+}
+
+.profile-cat-name {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.profile-cat-amount {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.profile-cat-percent {
+    color: var(--ink-muted);
+}
+
+.profile-bar-track {
+    height: 0.6rem;
+    background: var(--border-soft);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.profile-bar {
+    height: 100%;
+    border-radius: var(--radius-sm);
+    background: var(--ink-muted);
+}
+
+.bar-food { background: var(--cat-food); }
+.bar-travel { background: var(--cat-travel); }
+.bar-bills { background: var(--cat-bills); }
+.bar-shopping { background: var(--cat-shopping); }
+.bar-health { background: var(--cat-health); }
+
+/* Bar widths in 5% steps (no inline styles) */
+.w-0 { width: 0%; }
+.w-5 { width: 5%; }
+.w-10 { width: 10%; }
+.w-15 { width: 15%; }
+.w-20 { width: 20%; }
+.w-25 { width: 25%; }
+.w-30 { width: 30%; }
+.w-35 { width: 35%; }
+.w-40 { width: 40%; }
+.w-45 { width: 45%; }
+.w-50 { width: 50%; }
+.w-55 { width: 55%; }
+.w-60 { width: 60%; }
+.w-65 { width: 65%; }
+.w-70 { width: 70%; }
+.w-75 { width: 75%; }
+.w-80 { width: 80%; }
+.w-85 { width: 85%; }
+.w-90 { width: 90%; }
+.w-95 { width: 95%; }
+.w-100 { width: 100%; }
+
+@media (max-width: 640px) {
+    .profile {
+        padding: 2rem 1rem 3rem;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+    }
+
+    .profile-cats {
+        padding: 1.1rem;
+    }
+}
