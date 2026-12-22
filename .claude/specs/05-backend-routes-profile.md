@@ -40,7 +40,7 @@ required columns (`user_id`, `amount`, `category`, `date`, `description`,
   - `get_user_by_id(user_id)` → dict with `name`, `email`, `member_since`
   - `get_summary_stats(user_id)` → dict with `total_spent`, `transaction_count`, `top_category`
   - `get_recent_transactions(user_id, limit=10)` → list of dicts, each with `date`, `description`, `category`, `amount`
-  - `get_category_breakdown(user_id)` → list of dicts, each with `name`, `amount`, `pct` (percentage of total, rounded to nearest int)
+  - `get_category_breakdown(user_id)` → list of dicts, each with `name`, `amount`, `percent` (percentage of total, rounded to nearest int)
 
 ## New dependencies
 No new dependencies.
@@ -55,7 +55,7 @@ No new dependencies.
 - Currency must always display as ₹ — never £ or $
 - `member_since` must be derived from `users.created_at` and formatted as
   "Month YYYY" (e.g. "January 2026")
-- `pct` values in category breakdown must sum to 100; use integer rounding and
+- `percent` values in category breakdown must sum to 100; use integer rounding and
   adjust the largest category to absorb any rounding remainder
 - If a user has no expenses, summary stats should return zeros and empty lists
   rather than raising exceptions
@@ -75,7 +75,7 @@ File: `tests/test_backend_connection.py`
 | `get_summary_stats` | `user_id` with no expenses | `{"total_spent": 0, "transaction_count": 0, "top_category": "—"}` |
 | `get_recent_transactions` | `user_id` with expenses | list ordered newest-first, each item has `date`, `description`, `category`, `amount` |
 | `get_recent_transactions` | `user_id` with no expenses | empty list |
-| `get_category_breakdown` | `user_id` with expenses | list ordered by `amount` desc; `pct` values are integers summing to 100 |
+| `get_category_breakdown` | `user_id` with expenses | list ordered by `amount` desc; `percent` values are integers summing to 100 |
 | `get_category_breakdown` | `user_id` with no expenses | empty list |
 
 ### Route tests
@@ -87,7 +87,7 @@ File: `tests/test_backend_connection.py`
 - Response contains the seed user's name ("Demo User")
 - Response contains the seed user's email ("demo@spendly.com")
 - Response contains ₹ symbol
-- `total_spent` matches sum of all seed expenses (346.24)
+- `total_spent` matches sum of all seed expenses (350.25)
 - `transaction_count` is 8
 - `top_category` is "Bills" (highest single-category total)
 - Transaction list appears in newest-first order
@@ -95,7 +95,7 @@ File: `tests/test_backend_connection.py`
 
 ## Definition of done
 - [ ] Logging in as the seed user (demo@spendly.com / demo123) shows "Demo User" and "demo@spendly.com" on the profile page — not the hardcoded strings
-- [ ] Total spent displayed on the profile page equals ₹346.24
+- [ ] Total spent displayed on the profile page equals ₹350.25
 - [ ] Transaction count displayed is 8
 - [ ] Top category displayed is "Bills"
 - [ ] Transaction list shows 8 rows ordered newest date first
