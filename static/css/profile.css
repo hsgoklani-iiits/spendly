@@ -11,6 +11,12 @@
     --cat-shopping-bg: var(--danger-light);
     --cat-health: var(--ink-muted);
     --cat-health-bg: var(--border-soft);
+    --cat-transport: var(--accent-2);
+    --cat-transport-bg: var(--accent-2-light);
+    --cat-entertainment: var(--accent);
+    --cat-entertainment-bg: var(--accent-light);
+    --cat-other: var(--ink-muted);
+    --cat-other-bg: var(--paper-warm);
 
     padding: 3rem 2rem 4rem;
 }
@@ -152,6 +158,9 @@
 .badge-bills { background: var(--cat-bills-bg); }
 .badge-shopping { background: var(--cat-shopping-bg); }
 .badge-health { background: var(--cat-health-bg); }
+.badge-transport { background: var(--cat-transport-bg); }
+.badge-entertainment { background: var(--cat-entertainment-bg); }
+.badge-other { background: var(--cat-other-bg); }
 
 /* Category breakdown */
 .profile-cats {
@@ -206,6 +215,16 @@
 .bar-bills { background: var(--cat-bills); }
 .bar-shopping { background: var(--cat-shopping); }
 .bar-health { background: var(--cat-health); }
+.bar-transport { background: var(--cat-transport); }
+.bar-entertainment { background: var(--cat-entertainment); }
+.bar-other { background: var(--cat-other); }
+
+/* Empty states */
+.profile-empty {
+    color: var(--ink-muted);
+    text-align: center;
+    padding: 1.25rem 0;
+}
 
 /* Bar widths in 5% steps (no inline styles) */
 .w-0 { width: 0%; }
