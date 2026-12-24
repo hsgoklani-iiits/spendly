@@ -19,6 +19,24 @@
             </div>
         </section>
 
+        <form class="profile-filter" method="get" action="{{ url_for('profile') }}" aria-label="Filter by date">
+            <div class="profile-filter-field">
+                <label for="filter-from">From</label>
+                <input type="date" class="form-input" id="filter-from" name="from" value="{{ form_from }}">
+            </div>
+            <div class="profile-filter-field">
+                <label for="filter-to">To</label>
+                <input type="date" class="form-input" id="filter-to" name="to" value="{{ form_to }}">
+            </div>
+            <button type="submit" class="btn-primary">Apply</button>
+            {% if has_params %}
+            <a class="btn-ghost" href="{{ url_for('profile') }}">Clear</a>
+            {% endif %}
+            {% if error %}
+            <p class="profile-filter-error" role="alert">{{ error }}</p>
+            {% endif %}
+        </form>
+
         <section class="profile-section" aria-labelledby="stats-heading">
             <h2 class="profile-heading" id="stats-heading">Summary</h2>
             <div class="dash-stats">
@@ -38,10 +56,10 @@
         </section>
 
         <section class="profile-section" aria-labelledby="history-heading">
-            <h2 class="profile-heading" id="history-heading">Recent transactions</h2>
+            <h2 class="profile-heading" id="history-heading">{{ "Transactions" if is_filtered else "Recent transactions" }}</h2>
             <div class="profile-table-wrap">
                 <table class="profile-table">
-                    <caption class="sr-only">Recent transactions, newest first</caption>
+                    <caption class="sr-only">{{ "Transactions in the selected date range" if is_filtered else "Recent transactions" }}, newest first</caption>
                     <thead>
                         <tr>
                             <th scope="col">Date</th>
@@ -60,7 +78,7 @@
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="4" class="profile-empty">No transactions yet.</td>
+                            <td colspan="4" class="profile-empty">{{ "No transactions in this date range." if is_filtered else "No transactions yet." }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -82,7 +100,7 @@
                     </div>
                 </li>
                 {% else %}
-                <li class="profile-empty">No spending to show yet.</li>
+                <li class="profile-empty">{{ "No spending in this date range." if is_filtered else "No spending to show yet." }}</li>
                 {% endfor %}
             </ul>
         </section>
