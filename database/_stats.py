@@ -39,17 +39,23 @@ def get_user_by_id(user_id):
     }
 
 
-def get_summary_stats(user_id):
+def get_summary_stats(user_id, date_from=None, date_to=None):
+    params = {"user_id": user_id, "date_from": date_from, "date_to": date_to}
     conn = get_db()
     try:
         totals = conn.execute(
-            "SELECT COALESCE(SUM(amount), 0), COUNT(*) FROM expenses WHERE user_id = ?",
-            (user_id,),
+            "SELECT COALESCE(SUM(amount), 0), COUNT(*) FROM expenses "
+            "WHERE user_id = :user_id "
+            "AND (:date_from IS NULL OR date >= :date_from) "
+            "AND (:date_to IS NULL OR date <= :date_to)",
+            params,
         ).fetchone()
         top = conn.execute(
-            "SELECT category FROM expenses WHERE user_id = ? "
+            "SELECT category FROM expenses WHERE user_id = :user_id "
+            "AND (:date_from IS NULL OR date >= :date_from) "
+            "AND (:date_to IS NULL OR date <= :date_to) "
             "GROUP BY category ORDER BY SUM(amount) DESC, category ASC LIMIT 1",
-            (user_id,),
+            params,
         ).fetchone()
     finally:
         conn.close()

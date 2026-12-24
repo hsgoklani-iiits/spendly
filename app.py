@@ -1,11 +1,13 @@
 import os
 import sqlite3
+from datetime import date
 
 from flask import Flask, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
 from database.db import create_user, get_user_by_email, init_db, seed_db
 from database.queries import (
+    RECENT_LIMIT,
     get_category_breakdown,
     get_recent_transactions,
     get_summary_stats,
@@ -102,9 +104,24 @@ def privacy():
     return render_template("privacy.html")
 
 
-# ------------------------------------------------------------------ #
-# Placeholder routes — students will implement these                  #
-# ------------------------------------------------------------------ #
+def _parse_date(raw):
+    """Return raw as an ISO date string, or None if it is empty or not a date."""
+    try:
+        return date.fromisoformat(raw).isoformat()
+    except ValueError:
+        return None
+
+
+def _parse_date_filter(raw_from, raw_to):
+    """Return (date_from, date_to, error). Dates are ISO strings or None."""
+    date_from, date_to = _parse_date(raw_from), _parse_date(raw_to)
+    error = None
+    if (raw_from and not date_from) or (raw_to and not date_to):
+        error = "Enter dates in YYYY-MM-DD format."
+    elif date_from and date_to and date_from > date_to:
+        error = '"From" date must be on or before "To" date.'
+    return date_from, date_to, error
+
 
 @app.route("/profile")
 def profile():
@@ -115,13 +132,35 @@ def profile():
     if user is None:
         session.clear()
         return redirect(url_for("login"))
+
+    raw_from = request.args.get("from", "").strip()
+    raw_to = request.args.get("to", "").strip()
+    form_from, form_to, error = _parse_date_filter(raw_from, raw_to)
+    date_from, date_to = (None, None) if error else (form_from, form_to)
+    is_filtered = bool(date_from or date_to)
+
     return render_template(
         "profile.html",
         user=user,
-        stats=get_summary_stats(user_id),
-        transactions=get_recent_transactions(user_id),
-        categories=get_category_breakdown(user_id),
+        stats=get_summary_stats(user_id, date_from, date_to),
+        transactions=get_recent_transactions(
+            user_id,
+            limit=None if is_filtered else RECENT_LIMIT,
+            date_from=date_from,
+            date_to=date_to,
+        ),
+        categories=get_category_breakdown(user_id, date_from, date_to),
+        form_from=form_from or "",
+        form_to=form_to or "",
+        error=error,
+        is_filtered=is_filtered,
+        has_params=bool(raw_from or raw_to),
     )
+
+
+# ------------------------------------------------------------------ #
+# Placeholder routes — students will implement these                  #
+# ------------------------------------------------------------------ #
 
 
 @app.route("/expenses/add")
