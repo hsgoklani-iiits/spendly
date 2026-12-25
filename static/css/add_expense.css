@@ -1,0 +1,7 @@
+/* Add expense page styles — loaded only by add_expense.html */
+
+.add-expense-cancel {
+    display: block;
+    margin-top: 0.75rem;
+    text-align: center;
+}

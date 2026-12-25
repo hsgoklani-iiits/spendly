@@ -1,0 +1,116 @@
+/* ------------------------------------------------------------------ */
+/* Analytics — Coming Soon (values taken from the Figma design)        */
+/* ------------------------------------------------------------------ */
+
+.analytics-section {
+    --analytics-surface: #fdfcff;
+    --analytics-tile: #3d286b;
+    --analytics-tile-border: #543884;
+    --analytics-tile-shadow: #3d286b33;
+    --analytics-badge: #5b3e96;
+    --analytics-badge-text: #fdfbff;
+    --analytics-title: #241b39;
+    --analytics-body: #3e354d;
+    --analytics-muted: #655b75;
+
+    min-height: calc(100vh - 60px - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    font-family: 'Inter', var(--font-body);
+}
+
+.analytics-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 398px;
+    min-height: 379px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    padding-top: 25px;
+    padding-bottom: 23px;
+    background: var(--analytics-surface);
+    text-align: center;
+}
+
+.analytics-tint { position: absolute; display: block; }
+
+.analytics-tint-lower { left: -91px; bottom: -86px; }
+
+.analytics-tint-upper { right: -88px; top: -78px; }
+
+.analytics-status,
+.analytics-announcement,
+.analytics-teaser {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.analytics-status { gap: 27px; }
+
+.analytics-tile {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--analytics-tile);
+    border: 1px solid var(--analytics-tile-border);
+    border-radius: 15px;
+    box-shadow: 0 5px 13px var(--analytics-tile-shadow);
+}
+
+.analytics-badge {
+    background: var(--analytics-badge);
+    color: var(--analytics-badge-text);
+    border-radius: 17px;
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 14px;
+    letter-spacing: 1.25px;
+}
+
+.analytics-announcement {
+    gap: 12px;
+    padding: 0 32px;
+}
+
+.analytics-title {
+    color: var(--analytics-title);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 31px;
+}
+
+.analytics-description {
+    color: var(--analytics-body);
+    font-size: 13px;
+    line-height: 22px;
+}
+
+.analytics-teaser {
+    gap: 11px;
+    padding-top: 10px;
+}
+
+.analytics-teaser img { display: block; }
+
+.analytics-caption {
+    color: var(--analytics-muted);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.1px;
+}
+
+/* Let the description wrap naturally once the card is narrower than the design */
+@media (max-width: 420px) {
+    .analytics-description br { display: none; }
+}
