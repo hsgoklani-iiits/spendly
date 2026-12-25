@@ -1,3 +1,4 @@
+import math
 import os
 import sqlite3
 from datetime import date
@@ -5,7 +6,14 @@ from datetime import date
 from flask import Flask, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
-from database.db import create_user, get_user_by_email, init_db, seed_db
+from database.db import (
+    CATEGORIES,
+    create_expense,
+    create_user,
+    get_user_by_email,
+    init_db,
+    seed_db,
+)
 from database.queries import (
     RECENT_LIMIT,
     get_category_breakdown,
@@ -16,6 +24,10 @@ from database.queries import (
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SPENDLY_SECRET_KEY", "dev-only-insecure-key")
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+MAX_AMOUNT = 10_000_000
+MAX_DESCRIPTION_LENGTH = 200
 
 with app.app_context():
     init_db()
@@ -123,15 +135,23 @@ def _parse_date_filter(raw_from, raw_to):
     return date_from, date_to, error
 
 
-@app.route("/profile")
-def profile():
+def _session_user():
+    """Return the signed-in user, or None. A stale session is cleared."""
     user_id = session.get("user_id")
     if not user_id:
-        return redirect(url_for("login"))
+        return None
     user = get_user_by_id(user_id)
     if user is None:
         session.clear()
+    return user
+
+
+@app.route("/profile")
+def profile():
+    user = _session_user()
+    if user is None:
         return redirect(url_for("login"))
+    user_id = user["id"]
 
     raw_from = request.args.get("from", "").strip()
     raw_to = request.args.get("to", "").strip()
@@ -160,24 +180,70 @@ def profile():
 
 @app.route("/analytics")
 def analytics():
-    user_id = session.get("user_id")
-    if not user_id:
-        return redirect(url_for("login"))
-    if get_user_by_id(user_id) is None:
-        session.clear()
+    if _session_user() is None:
         return redirect(url_for("login"))
 
     return render_template("analytics.html")
 
 
+def _parse_expense_form(form):
+    """Return (values, error). values is None when there is an error."""
+    try:
+        amount = round(float(form.get("amount", "")), 2)
+    except ValueError:
+        amount = math.nan
+    # nan and inf both fail this range check
+    if not 0.01 <= amount <= MAX_AMOUNT:
+        return None, "Enter an amount between ₹0.01 and ₹1,00,00,000."
+
+    category = form.get("category", "")
+    if category not in CATEGORIES:
+        return None, "Choose a category from the list."
+
+    expense_date = _parse_date(form.get("date", "").strip())
+    if not expense_date:
+        return None, "Enter a valid date."
+
+    description = form.get("description", "").strip()
+    if len(description) > MAX_DESCRIPTION_LENGTH:
+        return None, f"Description must be {MAX_DESCRIPTION_LENGTH} characters or fewer."
+
+    values = {
+        "amount": amount,
+        "category": category,
+        "expense_date": expense_date,
+        "description": description or None,
+    }
+    return values, None
+
+
+@app.route("/expenses/add", methods=["GET", "POST"])
+def add_expense():
+    user = _session_user()
+    if user is None:
+        return redirect(url_for("login"))
+
+    form, error = {"date": date.today().isoformat()}, None
+    if request.method == "POST":
+        form = request.form
+        values, error = _parse_expense_form(form)
+        if not error:
+            create_expense(user["id"], **values)
+            return redirect(url_for("profile"))
+
+    return render_template(
+        "add_expense.html",
+        form=form,
+        error=error,
+        categories=CATEGORIES,
+        max_amount=MAX_AMOUNT,
+        max_description_length=MAX_DESCRIPTION_LENGTH,
+    )
+
+
 # ------------------------------------------------------------------ #
 # Placeholder routes — students will implement these                  #
 # ------------------------------------------------------------------ #
-
-
-@app.route("/expenses/add")
-def add_expense():
-    return "Add expense — coming in Step 7"
 
 
 @app.route("/expenses/<int:id>/edit")

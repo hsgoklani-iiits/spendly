@@ -85,6 +85,11 @@
     margin-top: 0.35rem;
 }
 
+.profile-add {
+    flex: none;
+    margin-left: auto;
+}
+
 /* Date filter */
 .profile-filter {
     display: flex;
@@ -297,6 +302,12 @@
         flex-direction: column;
         align-items: flex-start;
         padding: 1.5rem;
+    }
+
+    .profile-add {
+        align-self: stretch;
+        margin-left: 0;
+        text-align: center;
     }
 
     .profile-cats {
