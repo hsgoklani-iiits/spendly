@@ -19,7 +19,7 @@ def get_recent_transactions(
     conn = get_db()
     try:
         rows = conn.execute(
-            "SELECT date, description, category, amount FROM expenses "
+            "SELECT id, date, description, category, amount FROM expenses "
             "WHERE user_id = :user_id "
             "AND (:date_from IS NULL OR date >= :date_from) "
             "AND (:date_to IS NULL OR date <= :date_to) "
@@ -30,6 +30,7 @@ def get_recent_transactions(
         conn.close()
     return [
         {
+            "id": row["id"],
             "date": row["date"],
             "description": row["description"] or "",
             "category": row["category"],

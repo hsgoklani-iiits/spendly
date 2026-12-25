@@ -41,7 +41,7 @@ def test_seed_user_gets_all_rows_newest_first(app):
 
 def test_rows_have_expected_keys_and_types(app):
     row = get_recent_transactions(SEED_USER_ID)[0]
-    assert set(row) == {"date", "description", "category", "slug", "amount"}
+    assert set(row) == {"id", "date", "description", "category", "slug", "amount"}
     assert isinstance(row["amount"], float)
     assert row["slug"] == "food"
 

@@ -133,3 +133,35 @@ def create_expense(user_id, amount, category, expense_date, description):
         return cursor.lastrowid
     finally:
         conn.close()
+
+
+def get_expense(expense_id, user_id):
+    """Return the expense only if it belongs to user_id, otherwise None."""
+    conn = get_db()
+    try:
+        return conn.execute(
+            "SELECT id, amount, category, date, description FROM expenses "
+            "WHERE id = ? AND user_id = ?",
+            (expense_id, user_id),
+        ).fetchone()
+    except OverflowError:  # id is larger than SQLite's 64-bit INTEGER
+        return None
+    finally:
+        conn.close()
+
+
+def update_expense(
+    expense_id, user_id, amount, category, expense_date, description
+):
+    """Update the expense only if it belongs to user_id."""
+    conn = get_db()
+    try:
+        conn.execute(
+            "UPDATE expenses "
+            "SET amount = ?, category = ?, date = ?, description = ? "
+            "WHERE id = ? AND user_id = ?",
+            (amount, category, expense_date, description, expense_id, user_id),
+        )
+        conn.commit()
+    finally:
+        conn.close()

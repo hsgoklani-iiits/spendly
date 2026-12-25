@@ -67,19 +67,24 @@
                             <th scope="col">Description</th>
                             <th scope="col">Category</th>
                             <th scope="col" class="num">Amount</th>
+                            <th scope="col" class="profile-actions"><span class="sr-only">Actions</span></th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for t in transactions %}
+                        {% set amount = "₹{:,.2f}".format(t.amount) %}
                         <tr>
                             <td><time datetime="{{ t.date }}">{{ t.date }}</time></td>
                             <td>{{ t.description or "—" }}</td>
                             <td><span class="badge badge-{{ t.slug }}">{{ t.category }}</span></td>
-                            <td class="num">₹{{ "{:,.2f}".format(t.amount) }}</td>
+                            <td class="num">{{ amount }}</td>
+                            <td class="profile-actions">
+                                <a class="profile-action" href="{{ url_for('edit_expense', id=t.id) }}" aria-label="Edit {{ t.category }} expense of {{ amount }} on {{ t.date }}{% if t.description %}: {{ t.description }}{% endif %}">Edit</a>
+                            </td>
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="4" class="profile-empty">{{ "No transactions in this date range." if is_filtered else "No transactions yet." }}</td>
+                            <td colspan="5" class="profile-empty">{{ "No transactions in this date range." if is_filtered else "No transactions yet." }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
