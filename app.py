@@ -3,16 +3,18 @@ import os
 import sqlite3
 from datetime import date
 
-from flask import Flask, redirect, render_template, request, session, url_for
+from flask import Flask, abort, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
 from database.db import (
     CATEGORIES,
     create_expense,
     create_user,
+    get_expense,
     get_user_by_email,
     init_db,
     seed_db,
+    update_expense,
 )
 from database.queries import (
     RECENT_LIMIT,
@@ -217,6 +219,16 @@ def _parse_expense_form(form):
     return values, None
 
 
+def _render_expense_form(template, **context):
+    return render_template(
+        template,
+        categories=CATEGORIES,
+        max_amount=MAX_AMOUNT,
+        max_description_length=MAX_DESCRIPTION_LENGTH,
+        **context,
+    )
+
+
 @app.route("/expenses/add", methods=["GET", "POST"])
 def add_expense():
     user = _session_user()
@@ -231,24 +243,41 @@ def add_expense():
             create_expense(user["id"], **values)
             return redirect(url_for("profile"))
 
-    return render_template(
-        "add_expense.html",
-        form=form,
-        error=error,
-        categories=CATEGORIES,
-        max_amount=MAX_AMOUNT,
-        max_description_length=MAX_DESCRIPTION_LENGTH,
+    return _render_expense_form("add_expense.html", form=form, error=error)
+
+
+@app.route("/expenses/<int:id>/edit", methods=["GET", "POST"])
+def edit_expense(id):
+    user = _session_user()
+    if user is None:
+        return redirect(url_for("login"))
+    expense = get_expense(id, user["id"])
+    if expense is None:
+        abort(404)
+
+    error = None
+    if request.method == "POST":
+        form = request.form
+        values, error = _parse_expense_form(form)
+        if not error:
+            update_expense(id, user["id"], **values)
+            return redirect(url_for("profile"))
+    else:
+        form = {
+            "amount": f"{expense['amount']:.2f}",
+            "category": expense["category"],
+            "date": expense["date"],
+            "description": expense["description"] or "",
+        }
+
+    return _render_expense_form(
+        "edit_expense.html", expense_id=id, form=form, error=error
     )
 
 
 # ------------------------------------------------------------------ #
 # Placeholder routes — students will implement these                  #
 # ------------------------------------------------------------------ #
-
-
-@app.route("/expenses/<int:id>/edit")
-def edit_expense(id):
-    return "Edit expense — coming in Step 8"
 
 
 @app.route("/expenses/<int:id>/delete")

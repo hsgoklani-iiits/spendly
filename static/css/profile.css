@@ -144,6 +144,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     overflow-x: auto;
+    position: relative; /* keeps the .sr-only header label inside the scroll box */
 }
 
 .profile-table {
@@ -183,6 +184,29 @@
 .profile-table .num {
     text-align: right;
     font-variant-numeric: tabular-nums;
+}
+
+/* Row actions: pinned right so they stay visible when the table scrolls */
+.profile-table .profile-actions {
+    position: sticky;
+    right: 0;
+}
+
+.profile-table td.profile-actions {
+    background: var(--paper-card);
+}
+
+.profile-table tbody tr:hover td.profile-actions {
+    background: var(--paper);
+}
+
+.profile-action {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.profile-action:hover {
+    text-decoration: underline;
 }
 
 /* Category badges */
@@ -321,5 +345,11 @@
 
     .profile-filter a {
         text-align: center;
+    }
+
+    .profile-table th,
+    .profile-table td {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
     }
 }

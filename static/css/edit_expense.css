@@ -1,0 +1,7 @@
+/* Edit expense page styles — loaded only by edit_expense.html */
+
+.edit-expense-cancel {
+    display: block;
+    margin-top: 0.75rem;
+    text-align: center;
+}
