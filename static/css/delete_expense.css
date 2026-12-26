@@ -1,0 +1,36 @@
+/* Delete expense page styles — loaded only by delete_expense.html */
+
+.delete-expense-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.delete-expense-details dt {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+}
+
+.delete-expense-details dd {
+    min-width: 0;
+    text-align: right;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.delete-expense-confirm,
+.delete-expense-confirm:hover {
+    background: var(--danger);
+}
+
+.delete-expense-confirm:hover {
+    filter: brightness(0.9);
+}
+
+.delete-expense-cancel {
+    display: block;
+    margin-top: 0.75rem;
+    text-align: center;
+}

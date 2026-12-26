@@ -80,6 +80,7 @@
                             <td class="num">{{ amount }}</td>
                             <td class="profile-actions">
                                 <a class="profile-action" href="{{ url_for('edit_expense', id=t.id) }}" aria-label="Edit {{ t.category }} expense of {{ amount }} on {{ t.date }}{% if t.description %}: {{ t.description }}{% endif %}">Edit</a>
+                                <a class="profile-action profile-action-delete" href="{{ url_for('delete_expense', id=t.id) }}" aria-label="Delete {{ t.category }} expense of {{ amount }} on {{ t.date }}{% if t.description %}: {{ t.description }}{% endif %}">Delete</a>
                             </td>
                         </tr>
                         {% else %}
