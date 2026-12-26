@@ -34,7 +34,9 @@ MAX_DESCRIPTION_LENGTH = 200
 
 with app.app_context():
     init_db()
-    seed_db()
+    # The demo account has a public password, so deployments turn it off
+    if os.environ.get("SPENDLY_SEED_DEMO", "1") == "1":
+        seed_db()
 
 
 # ------------------------------------------------------------------ #
