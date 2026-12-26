@@ -103,7 +103,7 @@ pytest -s
 |`GET /profile`|Stub — Step 4|
 |`GET/POST /expenses/add`|Implemented — renders `add_expense.html`|
 |`GET/POST /expenses/<id>/edit`|Implemented — renders `edit_expense.html`|
-|`GET /expenses/<id>/delete`|Stub — Step 9|
+|`GET/POST /expenses/<id>/delete`|Implemented — renders `delete_expense.html`|
 
 **Do not implement a stub route unless the active task explicitly targets that step.**
 

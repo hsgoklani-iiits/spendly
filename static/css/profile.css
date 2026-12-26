@@ -209,6 +209,11 @@
     text-decoration: underline;
 }
 
+.profile-action-delete {
+    color: var(--danger);
+    margin-left: 0.75rem;
+}
+
 /* Category badges */
 .badge {
     display: inline-block;
