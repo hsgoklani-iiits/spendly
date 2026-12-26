@@ -4,7 +4,8 @@ from datetime import date
 
 from werkzeug.security import generate_password_hash
 
-DB_PATH = os.path.join(
+# SPENDLY_DB_PATH lets a deployment keep the database on a persistent volume
+DB_PATH = os.environ.get("SPENDLY_DB_PATH") or os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     "expense_tracker.db",
 )
